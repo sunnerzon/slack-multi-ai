@@ -1,0 +1,36 @@
+# 放到 ~/.cc-connect/config.toml，权限 600。
+language = "zh"                  # 必须是 zh：网关靠中文提示识别授权询问和补充指令的回执
+idle_timeout_mins = 1440         # 长任务可能很久没有输出，不要误判为卡死
+
+[display]
+mode = "compact"                 # 不发思考和工具过程
+
+[stream_preview]
+enabled = false                  # 编辑消息里的 @ 不会通知对方，所以不用“先发一句再编辑”
+
+# 不要在公网服务器上随手打开 [bridge]、[management]、[webhook]：
+# cc-connect 会在所有网卡上监听它们的端口。说明见 README 的“部署在公网服务器上”。
+
+[[projects]]
+name = "slack-ai"
+reply_footer = false
+show_context_indicator = false
+reset_on_idle_mins = 0
+agent_session_idle_timeout_mins = 360
+
+[projects.agent]
+type = "claudecode"
+
+[projects.agent.options]
+work_dir = "/srv/ai/workspace"   # 角色规则 CLAUDE.md 放在这个目录
+mode = "default"                 # 敏感操作先在 Slack 里问；"bypassPermissions" 表示完全不问
+
+[[projects.platforms]]
+type = "slack"
+
+[projects.platforms.options]
+base_url = "http://127.0.0.1:17995/api/"        # 连网关，不直接连 Slack
+bot_token = "<与网关 slack_token 相同>"
+app_token = "<与网关 local_token 相同>"
+allow_from = "U_OWNER,U_GPT,U_MUSE"             # 你本人和能找 Claude 的机器人；不要留空或写 "*"，斜杠命令只有这一道把关
+session_scope = "thread"         # 每个话题一个独立会话

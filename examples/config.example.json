@@ -1,0 +1,21 @@
+{
+  "slack_token": "<Claude 应用的 Bot token>",
+  "app_token": "<Claude 应用的 App-Level token>",
+  "muse_slack_token": "<Muse 应用的 Bot token>",
+  "muse_app_token": "<Muse 应用的 App-Level token>",
+  "local_token": "xapp-local-<自己生成的随机串>",
+  "local_addr": "127.0.0.1:17995",
+  "user_id": "U_OWNER",
+  "user_name": "Owner",
+  "muse_id": "U_MUSE",
+  "manager": "Gpt",
+  "names": {
+    "U_GPT": "Gpt",
+    "U_CLAUDE": "Claude",
+    "U_MUSE": "Muse"
+  },
+  "default_channel": "C_DEFAULT",
+  "claude_role": "负责服务器上的实际操作",
+  "muse_role": "负责内容和资料",
+  "muse_topics": ["文案", "海报"]
+}

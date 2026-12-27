@@ -1,0 +1,13 @@
+[Unit]
+Description=Slack 网关：统一收发，分发给 Claude 和 Muse
+
+[Service]
+ExecStart=%h/.local/bin/multi-ai-gateway run
+# 判断去向时要调用 claude，它所在的目录必须在 PATH 里
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

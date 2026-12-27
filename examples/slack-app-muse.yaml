@@ -1,0 +1,22 @@
+# 网关只用这个应用收消息和读历史。chat:write、files:read 是给 Muse 自己发言和看图用的。
+display_information:
+  name: Muse
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Muse
+    always_online: true
+oauth_config:
+  scopes:
+    bot: [channels:history, channels:read, chat:write, files:read, groups:history, groups:read, im:history, im:read]
+settings:
+  event_subscriptions:
+    bot_events: [message.channels, message.groups, message.im]
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

@@ -1,0 +1,17 @@
+[Unit]
+Description=cc-connect：网关的本机 Slack 接口 <-> Claude Code
+After=multi-ai-gateway.service
+Wants=multi-ai-gateway.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+# npm 安装的 cc-connect 可能不在这里，先用 command -v cc-connect 确认
+ExecStart=%h/.local/bin/cc-connect -config %h/.cc-connect/config.toml
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

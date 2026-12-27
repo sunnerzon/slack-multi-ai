@@ -1,0 +1,9 @@
+config.json
+config.toml
+*.db
+*.db-*
+*.lock
+.env
+/multi-ai-gateway
+/gateway/multi-ai-gateway
+__pycache__/

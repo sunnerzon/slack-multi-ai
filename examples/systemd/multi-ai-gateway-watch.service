@@ -1,0 +1,10 @@
+[Unit]
+Description=网关巡检：异常时自动退回或启动自动修复
+
+[Service]
+Type=oneshot
+# 改成仓库实际所在的位置
+ExecStart=/usr/bin/python3 %h/slack-multi-ai/deploy/deploy.py watch
+# go、git、claude 都要能在这里找到
+Environment=PATH=%h/.local/bin:/usr/local/go/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
